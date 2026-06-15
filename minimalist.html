@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimalist Planner — Daily Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root { --ink:#1f1f23; --surface:#ffffff; --bg2:#ffffff; --rule:rgba(15,15,15,0.06); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: var(--surface); }
+    .page { max-width: 760px; margin: 0 auto; padding: 2rem; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; border-bottom: 1px solid var(--rule); padding-bottom: 1rem; margin-bottom: 1.5rem;
+    }
+    .brand { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.4px; }
+    .meta { color: rgba(15,15,15,0.55); font-size: 0.85rem; }
+
+    .panel { margin-bottom: 1rem; }
+    .panel-title {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18px;
+      text-transform: uppercase; color: rgba(15,15,15,0.55); margin-bottom: 0.6rem;
+    }
+    .row { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+    .lines { display: grid; gap: 0.6rem; }
+    .line { height: 9px; border-radius: 999px; background: var(--rule); }
+
+    .footer { margin-top: 1.5rem; color: rgba(15,15,15,0.45); font-size: 0.8rem; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="brand">Minimalist Planner</div>
+      <div class="meta">Daily Page</div>
+    </div>
+
+    <div class="row">
+      <div class="panel">
+        <div class="panel-title">Priority</div>
+        <div class="lines"><div class="line" style="width:96%"></div><div class="line" style="width:72%"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Schedule</div>
+        <div class="lines"><div class="line" style="width:88%"></div><div class="line" style="width:66%"></div></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 1rem">
+      <div class="panel-title">Open space</div>
+      <div class="lines"><div class="line" style="width:98%"></div><div class="line" style="width:92%"></div><div class="line" style="width:80%"></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Reflection</div>
+      <div class="lines"><div class="line" style="width:84%"></div><div class="line" style="width:58%"></div></div>
+    </div>
+
+    <div class="footer"><span>Elevate Planner Bundle</span><span>Minimalist Planner • Daily Page</span></div>
+  </div>
+</body>
+</html>

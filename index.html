@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elevate — All‑In‑One Planner Bundle</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a1a24'/%3E%3Cpath d='M25 75 50 25 75 75Z' fill='%23b99aff'/%3E%3Ccircle cx='50' cy='62' r='9' fill='%230b0b0f'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --bg-elev: #13131a;
+      --bg-card: #1a1a24;
+      --bg-hover: #222230;
+      --text: #f4f4f7;
+      --text-muted: #9ca3af;
+      --accent: #b99aff;
+      --accent-2: #7dd3fc;
+      --accent-3: #f9a8d4;
+      --success: #86efac;
+      --warning: #fde047;
+      --danger: #fca5a5;
+      --radius: 22px;
+      --radius-sm: 14px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --transition: 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { width: 100%; }
+
+    img, video { max-width: 100%; display: block; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    /* App shell */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(11, 11, 15, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links { display: none; gap: 0.5rem; }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .badge {
+      margin-left: 0.25rem;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 5rem;
+    }
+
+    section + section { margin-top: 4rem; }
+
+    .hero {
+      min-height: 72vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 0 4rem;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 8vw, 5.2rem);
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      max-width: 850px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      max-width: 620px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0b0f;
+      box-shadow: 0 12px 36px rgba(125,211,252,0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary:hover { box-shadow: 0 18px 50px rgba(125,211,252,0.38); }
+
+    /* Social proof strip */
+    .proof {
+      margin-top: 3rem;
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .proof-card {
+      background: var(--bg-elev);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+
+    .stars { color: var(--warning); font-size: 0.9rem; }
+    .cause { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem; }
+
+    /* Layout container lock */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+    }
+
+    /* Section headers */
+    .section-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    /* Planner grid */
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.13); }
+    .card h3 { font-size: 1.1rem; font-weight: 600; }
+    .card p { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.4rem; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+    }
+
+    .check-list {
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .check-list span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .check-list span::before {
+      content: '✓';
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { min-height: 62vh; padding: 2.5rem 0 3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Elevate</div>
+      <div class="nav-links">
+        <a href="#planners">Planners</a>
+        <a href="#bundle">Bundle</a>
+        <a href="#proof">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">2026 — 2028 Digital Planner Bundle</div>
+      <h1>Four premium planners.<br/>One seamless system.</h1>
+      <p>Built for clarity and long-term consistency — includes the Life Planner, ADHD Planner, Finance Goal Planner, and Undated Minimalist Planner.</p>
+      <div class="hero-actions">
+        <a href="#bundle" class="btn btn-primary">View the bundle</a>
+        <a href="#planners" class="btn btn-secondary">See each planner</a>
+      </div>
+      <div class="proof" id="proof">
+        <div class="proof-card">
+          <div class="stars">★★★★★</div>
+          <div class="cause">Best seller bundle with 18.5k+ reviews</div>
+        </div>
+        <div class="proof-card">
+          <div class="stars">★★★★★</div>
+          <div class="cause">12.3k ADHD planner buyers</div>
+        </div>
+        <div class="proof-card">
+          <div class="stars">★★★★★</div>
+          <div class="cause">10.9k life planner spreadsheet sales</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planners">
+      <div class="section-header">
+        <h2>Each planner is built for clarity.</h2>
+        <p>Four distinct systems designed for different use cases and personalities.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card" id="life">
+          <div class="pill" style="background:rgba(185,154,255,0.12);color:#c9b8ff;">Complete Life System</div>
+          <h3 style="margin-top:0.6rem">Life Planner</h3>
+          <p>The structured all-in-one for daily planning, notes, and weekly review. Monday and Sunday start options, goal dashboards, and habit tracking.</p>
+          <div class="check-list">
+            <span>Daily / Weekly / Monthly</span>
+            <span>Goal tracker and priorities</span>
+            <span>Notes, journaling, habit tracker</span>
+            <span>Built-in To Do and appointments</span>
+          </div>
+        </div>
+
+        <div class="card" id="adhd">
+          <div class="pill" style="background:rgba(125,211,252,0.12);color:#a5e3ff;">ADHD Focused</div>
+          <h3 style="margin-top:0.6rem">ADHD Planner</h3>
+          <p>Structured brain-friendly layout designed for focus, prioritization, and reducing cognitive load while still staying in control of priorities.</p>
+          <div class="check-list">
+            <span>Brain dump & quick capture</span>
+            <span>Daily focus list</span>
+            <span>Time blockers and routines</span>
+            <span>Reflection prompts</span>
+          </div>
+        </div>
+
+        <div class="card" id="finance">
+          <div class="pill" style="background:rgba(134,239,172,0.12);color:#a7f3d0;">Finance &amp; Budget</div>
+          <h3 style="margin-top:0.6rem">Finance Goal Planner</h3>
+          <p>Goal-driven system for cash flow, savings, and long-term wealth planning. Keeps every metric visible inside one clean dashboard.</p>
+          <div class="check-list">
+            <span>Monthly budget setup</span>
+            <span>Savings and debt tracker</span>
+            <span>Net worth overview</span>
+            <span>Expense log and review</span>
+          </div>
+        </div>
+
+        <div class="card" id="minimalist">
+          <div class="pill" style="background:rgba(249,168,212,0.12);color:#f5c6e0;">Minimalist</div>
+          <h3 style="margin-top:0.6rem">Undated Minimalist Planner</h3>
+          <p>Clean, timeless design meant to be reused. Works today, works next year. No pre-filled dates, no clutter, one consistent visual system.</p>
+          <div class="check-list">
+            <span>Daily and weekly undated pages</span>
+            <span>Minimal aesthetic</span>
+            <span>Reusable without rewrites</span>
+            <span>Easy print and digital use</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bundle">
+      <div class="section-header">
+        <h2>The complete bundle.</h2>
+        <p>Everything included. No upsell, no hidden pages.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>4 premium planners</h3>
+          <p>Life, ADHD, Finance, Minimalist.</p>
+        </div>
+        <div class="card">
+          <h3>Multiple formats</h3>
+          <p>PDF, iPad, and platform-ready digital variants.</p>
+        </div>
+        <div class="card">
+          <h3>Sticker and insert pack</h3>
+          <p>Helps users start immediately with pre-made elements.</p>
+        </div>
+        <div class="card">
+          <h3>Hyperlinked navigation</h3>
+          <p>Built-in tabs and anchors for fast workflow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-header">
+        <h2>Common questions</h2>
+        <p>Everything you should know before downloading.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Which apps can I use?</h3>
+          <p>Optimized for GoodNotes, Notability, OneNote, and PDF readers.</p>
+        </div>
+        <div class="card">
+          <h3>Is it dated or undated?</h3>
+          <p>All planners include dated pages and undated templates where helpful.</p>
+        </div>
+        <div class="card">
+          <h3>Can I print it?</h3>
+          <p>Yes — all layouts are print friendly.</p>
+        </div>
+        <div class="card">
+          <h3>Is there support?</h3>
+          <p>Standard buyer support is included with purchase.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Elevate Planner Bundle · Professional digital product ready for Etsy listing</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Planner — Daily Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #1f1f23;
+      --surface: #ffffff;
+      --surface-2: #f8f8fc;
+      --accent: #7b61ff;
+      --border: rgba(15,15,15,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .meta {
+      color: rgba(15,15,15,0.55);
+      font-size: 0.85rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+      background: var(--surface);
+    }
+
+    .panel-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      color: rgba(15,15,15,0.55);
+      margin-bottom: 0.75rem;
+    }
+
+    .task { display: flex; gap: 0.75rem; align-items: flex-start; }
+    .task + .task { margin-top: 0.6rem; }
+    .dot { width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: rgba(15,15,15,0.18); flex-shrink: 0; }
+    .line { height: 10px; border-radius: 999px; background: rgba(15,15,15,0.08); }
+
+    .block { height: 64px; border-radius: 14px; background: var(--surface-2); border: 1px dashed var(--border); }
+
+    .footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(15,15,15,0.45);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="brand">Life Planner</div>
+      <div class="meta">Daily Page</div>
+    </div>
+
+    <div class="grid">
+      <div class="panel" style="background:linear-gradient(180deg,#fff, #f5f5ff);">
+        <div class="panel-title">Today’s focus</div>
+        <div style="display:grid;gap:0.6rem;">
+          <div class="task"><div class="dot" style="background:var(--accent);"></div><div class="line" style="width:85%;"></div></div>
+          <div class="task"><div class="dot" style="background:#ffb86c;"></div><div class="line" style="width:72%;"></div></div>
+          <div class="task"><div class="dot" style="background:#8be9fd;"></div><div class="line" style="width:64%;"></div></div>
+          <div class="task"><div class="dot"></div><div class="line" style="width:58%;"></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Tasks</div>
+        <div style="display:grid;gap:0.55rem;">
+          <div class="task"><div class="dot"></div><div class="line" style="width:90%;"></div></div>
+          <div class="task"><div class="dot"></div><div class="line" style="width:80%;"></div></div>
+          <div class="task"><div class="dot"></div><div class="line" style="width:60%;"></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Schedule</div>
+        <div style="display:grid;gap:0.7rem;">
+          <div class="block"></div>
+          <div class="block"></div>
+          <div class="block"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Notes</div>
+        <div style="display:grid;gap:0.6rem;">
+          <div class="line" style="width:96%;"></div>
+          <div class="line" style="width:92%;"></div>
+          <div class="line" style="width:88%;"></div>
+          <div class="line" style="width:60%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Elevate Planner Bundle</span>
+      <span>Life Planner • Daily Page</span>
+    </div>
+  </div>
+</body>
+</html>
